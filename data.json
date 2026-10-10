@@ -4,7 +4,7 @@
   "whatsappUrl": "https://wa.me/527775951372",
   "email": "angel.alexanderbaezflores@gmail.com",
   "photo": "img/foto_perfil.jpg",
-  "intro": "I am a software developer with a strong interest in full-stack development, backend architectures, and artificial intelligence. Passionate about building solutions that combine technical elegance with real-world impact. I believe that code, like the Force, connects the entire digital universe.",
+  "intro": "Results-driven Software Engineer and Fullstack Developer with solid experience in scalable web architecture (Node.js, React, AWS), Artificial Intelligence, and IT consulting. Adept at modernizing complex systems, designing robust APIs, and leading cross-functional teams as a certified Scrum Master. Backed by international certifications (SAP, IBM, SCRUMstudy) and experience in top-tier institutions, I combine deep technical rigor with business acumen to drive digital transformation, optimize processes, and deliver high-impact global solutions.",
   "timeline": [
     {
       "date": "Aug 2020",
@@ -58,7 +58,7 @@
       "date": "Oct 2023",
       "title": "HACK-ATHON 12th Edition",
       "description": "Participation in the 12th Edition of the Morelos HACK-ATHON by Major League Hacking.",
-      "link": "https://drive.google.com/file/d/1ZmeCDp7vdoxOlwZufdmJa_4_3NhZQfIy/view?usp=sharing"
+      "link": "https://drive.google.com/file/d/1RJVyskGVtoFSPJgx_K3C9Ep_kOZ2OBk1/view?usp=sharing"
     },
     {
       "date": "Dec 2022",
@@ -67,10 +67,28 @@
       "link": "https://drive.google.com/file/d/1c855k6g_ghqm-qMU-xlBN8P8cJsBsxDk/view?usp=sharing"
     },
     {
+      "date": "Jan 2024",
+      "title": "Principal Engineer at Hubby",
+      "description": "Began leading backend, frontend, and database teams for a Web3 project developing DApps and blockchain solutions.",
+      "link": "#"
+    },
+    {
       "date": "May 2024",
       "title": "HACK-ATHON 13th Edition",
       "description": "Participation in the 13th Edition of the Morelos HACK-ATHON by Major League Hacking.",
       "link": "https://drive.google.com/file/d/1U6sdgnwWG7xnTEjPurFaRU-2uB4fIG7y/view?usp=sharing"
+    },
+    {
+      "date": "Aug 2024",
+      "title": "Lead Database Developer at Search Finder",
+      "description": "Joined Search Finder Startup to manage backend operations and optimize database schemas for a hackathon management platform.",
+      "link": "#"
+    },
+    {
+      "date": "Feb 2025",
+      "title": "Consulting for Little Avocados Montessori UK",
+      "description": "Design, consulting, and structuring of the official web platform for an educational institution in the United Kingdom.",
+      "link": "https://www.littleavocadosmontessori.co.uk/"
     },
     {
       "date": "Mar 2025",
@@ -113,6 +131,54 @@
       "title": "Standard Scholarship – Talent Land MX 2026",
       "description": "Scholarship awarded by the Secretariat of Science, Humanities, Technology and Innovation.",
       "link": "https://drive.google.com/file/d/1ZmeCDp7vdoxOlwZufdmJa_4_3NhZQfIy/view?usp=sharing"
+    },
+    {
+      "date": "May 2026",
+      "title": "Scrum For DevOps Fundamentals Certification",
+      "description": "Certification awarded by SCRUMstudy.",
+      "link": "https://drive.google.com/file/d/1f9-OjBn-sWukbgEkCNHhUEb-XD5-9VuC/view?usp=sharing"
+    },
+    {
+      "date": "Jun 2026",
+      "title": "Business Analysis Fundamentals with AI Certification",
+      "description": "Certification awarded by SCRUMstudy.",
+      "link": "https://drive.google.com/file/d/1aVL1ezEclQxCdCl0vjV453s-SE-pqJtL/view?usp=sharing"
+    },
+    {
+      "date": "Jun 2026",
+      "title": "Package Consultant Intern at IBM México",
+      "description": "Began a professional internship as a Package Consultant at IBM, focusing on digital transformation and agile methodologies.",
+      "link": "#"
+    },
+    {
+      "date": "Jul 2026",
+      "title": "Time Management Certification",
+      "description": "Certification awarded by Harvard Business Impact in collaboration with IBM.",
+      "link": "https://drive.google.com/file/d/1X2Zo-wqXycM6OZUQRYYPVtLOQgVi3rYH/view?usp=sharing"
+    },
+    {
+      "date": "Jul 2026",
+      "title": "How to build your professional network",
+      "description": "Certification awarded by Udemy in collaboration with IBM.",
+      "link": "https://drive.google.com/file/d/1umKAtuZVinnvrEhX0hog_Eld9LIdHZvs/view?usp=sharing"
+    },
+    {
+      "date": "Jul 2026",
+      "title": "Active Listening With Empathy: Soft Skills To Take Feedback",
+      "description": "Certification awarded by Udemy in collaboration with IBM.",
+      "link": "https://drive.google.com/file/d/1Ib9-wvtQIbfAbt_cKE3aPcPPWYwhpVzb/view?usp=sharing"
+    },
+    {
+      "date": "Jul 2026",
+      "title": "Business Etiquette: The Polished Professional",
+      "description": "Certification awarded by Udemy in collaboration with IBM.",
+      "link": "https://drive.google.com/file/d/1JFTMop0YnrK936LZYEBstS5e5zn5ps1X/view?usp=sharing"
+    },
+    {
+      "date": "Oct 2026",
+      "title": "Package Consultant SAP HANA FIN FI Certification",
+      "description": "Official SAP Certification obtained through SAP Learning as part of IBM's comprehensive training.",
+      "link": "#"
     }
   ],
   "projects": [
@@ -132,7 +198,7 @@
     },
     {
       "id": "proj-1",
-      "category": ["WEB"],
+      "category": ["WEB", "Fullstack"],
       "title": "Professional Internship at Giramo S.A. de C.V.",
       "shortDesc": "Digitized the construction registration processes by developing a technical web application, optimizing the administrative data flow.",
       "role": "Software Engineer",
@@ -188,7 +254,7 @@
     },
     {
       "id": "proj-5",
-      "category": ["WEB"],
+      "category": ["WEB", "Fullstack", "Management"],
       "title": "HealthFinder – MLH Hackathon (HackMorelos)",
       "shortDesc": "Development of a HealthTech startup with a web platform that facilitates the search for nearby medications and clinical services, comparing prices through geolocation.",
       "role": "Backend Developer & Scrum Master",
@@ -202,7 +268,7 @@
     },
     {
       "id": "proj-6",
-      "category": ["WEB"],
+      "category": ["WEB", "Fullstack"],
       "title": "Social Service – Unitary Court of Justice for Adolescents",
       "shortDesc": "Web system developed for the Unitary Court of Justice for Adolescents to streamline internal processes.",
       "role": "Fullstack Developer",
@@ -314,7 +380,7 @@
     },
     {
       "id": "proj-14",
-      "category": ["IoT", "WEB"],
+      "category": ["IoT", "WEB", "Fullstack"],
       "title": "Academic Project \"ComposTech\"",
       "shortDesc": "IoT system for composting automation integrating sensors and remote control.",
       "role": "Backend Developer & Scrum Master",
@@ -328,7 +394,7 @@
     },
     {
       "id": "proj-15",
-      "category": ["WEB", "Game Dev"],
+      "category": ["WEB", "Game Dev", "Fullstack", "Management"],
       "title": "Arcane Codex – Aulify",
       "shortDesc": "Led the development of an educational video game built in Unity (C#) and deployed via WebGL, integrating a dynamic web user interface built with React.js.",
       "role": "Fullstack Developer & Scrum Master",
@@ -370,7 +436,7 @@
     },
     {
       "id": "proj-18",
-      "category": ["WEB", "MOBILE"],
+      "category": ["WEB", "MOBILE", "Fullstack"],
       "title": "TicketGo – MAC Computadoras",
       "shortDesc": "Designed and implemented a REST API for a ticket management system for web and mobile applications.",
       "role": "Backend Developer",
@@ -398,7 +464,7 @@
     },
     {
       "id": "proj-20",
-      "category": ["WEB"],
+      "category": ["WEB", "Fullstack", "Management"],
       "title": "CICACTA DOCSITE – Center for Research in Applied Science and Advanced Technology",
       "shortDesc": "Created a web system for CICATA aimed at generating certificates and centralizing processes in a single system, streamlining workflows and improving time efficiency.",
       "role": "Backend Developer & Scrum Master",
@@ -412,7 +478,7 @@
     },
     {
       "id": "proj-21",
-      "category": ["WEB"],
+      "category": ["WEB", "Fullstack"],
       "title": "Monterrey Institute of Technology and Higher Education",
       "shortDesc": "Restructured and modernized a legacy web system using an architecture based on React.js, Node.js, Express.js, Prisma, and MySQL.",
       "role": "Backend Developer",
@@ -423,6 +489,62 @@
       "thumb": "img/misaet.png",
       "startDate": "Aug 2025",
       "endDate": "Jun 2026"
+    },
+    {
+      "id": "proj-22",
+      "category": ["WEB", "UI/UX", "Consulting"],
+      "title": "Little Avocados Montessori UK - Official Website",
+      "shortDesc": "Consulting and UI/UX design for the official website of an educational institution in the UK, deployed via Squarespace.",
+      "role": "Web Design Consultant",
+      "fullDesc": "Collaborated directly with the school's ownership as a technical and design consultant. Managed the complete UI/UX layout, content distribution, and user navigation experience using Squarespace to ensure an intuitive interface for prospective parents. The project concluded successfully with an official credit ('Supervisado por Angel Alexander Baez Flores') integrated into the site's footer.",
+      "tech": ["Squarespace", "UI/UX Design", "IT Consulting"],
+      "mediaType": "image",
+      "mediaSrc": "img/littleavocados.png",
+      "thumb": "img/littleavocados.png",
+      "startDate": "Aug 2024",
+      "endDate": "Feb 2025"
+    },
+    {
+      "id": "proj-23",
+      "category": ["Consulting", "Management"],
+      "title": "Package Consultant Intern – IBM México",
+      "shortDesc": "Consulting internship focused on digital transformation in the Industrial sector, analyzing business scenarios, and managing agile project workflows.",
+      "role": "Package Consultant Intern",
+      "fullDesc": "Participated in an Industrial sector project by shadowing senior consultants, analyzing functional business scenarios, and applying agile frameworks to accelerate digital transformation. Managed project tools with manager-level permissions, providing cross-functional support and optimizing team workflows. Successfully completed the Start at IBM onboarding portal, utilizing SuccessFactors, and achieved the official SAP HANA FIN FI certification through comprehensive training programs.",
+      "tech": ["SAP HANA", "Agile", "Business Analysis", "SuccessFactors", "IT Consulting"],
+      "mediaType": "image",
+      "mediaSrc": "img/ibm.png",
+      "thumb": "img/ibm.png",
+      "startDate": "Jun 2026",
+      "endDate": "Dec 2026"
+    },
+    {
+      "id": "proj-24",
+      "category": ["WEB", "Fullstack", "Management"],
+      "title": "Hubby – Web 3 Site Startup",
+      "shortDesc": "Led backend, frontend, and database teams for a Web3 project, developing DApps and an NFT-based recognition system.",
+      "role": "Principal Engineer",
+      "fullDesc": "Directed cross-functional development teams managing the project lifecycle under Scrum methodologies. Engineered and deployed blockchain-based solutions and decentralized applications (DApps), successfully implementing a recognition system based on Non-Fungible Tokens (NFTs) to enhance user engagement.",
+      "tech": ["Solidity", "Rust", "Go", "Python", "JavaScript", "Scrum", "Web3"],
+      "mediaType": "image",
+      "mediaSrc": "img/hubby.png",
+      "thumb": "img/hubby.png",
+      "startDate": "Jan 2024",
+      "endDate": "Jul 2024"
+    },
+    {
+      "id": "proj-25",
+      "category": ["WEB", "Backend Architectture", "Management"],
+      "title": "Search Finder Startup",
+      "shortDesc": "Directed backend and database teams for a hackathon management platform, optimizing database schemas and ensuring agile sprint deliveries.",
+      "role": "Lead Database Developer & Backend Manager",
+      "fullDesc": "Led the backend architecture and database teams for a startup dedicated to hackathon management. Designed, implemented, and optimized relational database schemas in MySQL. Developed core platform features using PHP and JavaScript, achieving significant performance improvements and ensuring on-time delivery of features through strict adherence to Scrum methodologies.",
+      "tech": ["PHP", "JavaScript", "MySQL", "Scrum", "Backend Architecture"],
+      "mediaType": "image",
+      "mediaSrc": "img/searchfinder.png",
+      "thumb": "img/searchfinder.png",
+      "startDate": "Aug 2024",
+      "endDate": "Aug 2025"
     }
   ]
 }
