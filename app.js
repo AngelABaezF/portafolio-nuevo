@@ -1,10 +1,10 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   STAR WARS PORTFOLIO · app.js  (v2)
+   STAR WARS PORTFOLIO · app.js  (v3)
    ─────────────────────────────────────────────────────────────────────────
-   Cambios respecto a v1:
-   ✦ Timeline: tarjeta bloquea el fondo con overlay (igual que ProjectDetail)
-   ✦ Ordenamiento ASC / DESC en Timeline y en Projects
-   ✦ Scrollbar de la timeline con estilo Star Wars (via CSS variables)
+   Cambios respecto a v2:
+   ✦ Idioma ES / EN con switch flotante (dataesp.json / data.json)
+   ✦ Timeline como carrusel horizontal de tarjetas
+   ✦ Orden corregido: "Present" / "Actualidad" cuenta como lo más reciente
    ═══════════════════════════════════════════════════════════════════════════ */
 
 'use strict';
@@ -25,23 +25,22 @@ const MONTH_MAP = {
 function parseDateToNum(dateStr) {
   if (!dateStr) return 0;
   // Si hay un rango ("Ene 2025 – Jul 2025") toma solo la primera fecha
-  const part   = dateStr.split('–')[0].trim().toLowerCase();
-  const tokens = part.split(/\s+/);
+  const part = dateStr.split('–')[0].trim().toLowerCase();
 
-  let year  = null;
+  // Proyectos en curso: van por delante de cualquier fecha
+  if (/^(present|presente|actualidad|actual|current)$/.test(part)) {
+    return Number.MAX_SAFE_INTEGER;
+  }
+
+  let year  = 2000; // fallback si no se pudo parsear
   let month = 1;
 
-  tokens.forEach(t => {
+  part.split(/\s+/).forEach(t => {
     const y = parseInt(t, 10);
-    if (!isNaN(y)) {
-      // Año de 2 dígitos (ej: "22" → 2022)
-      if (y >= 0 && y <= 99) { year = 2000 + y; return; }
-      if (y > 1900)           { year = y; return; }
-    }
-    if (MONTH_MAP[t]) month = MONTH_MAP[t];
+    if (!isNaN(y)) year = y < 100 ? 2000 + y : y; // "22" → 2022
+    else if (MONTH_MAP[t]) month = MONTH_MAP[t];
   });
 
-  if (!year) year = 2000; // fallback si no se pudo parsear
   return new Date(year, month - 1, 1).getTime();
 }
 
@@ -98,17 +97,118 @@ const StarField = (() => {
 
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   2. DATA — fetch de data.json
+   2. IDIOMA Y DATOS
+   El contenido sale de data.json (EN) o dataesp.json (ES).
+   Los textos fijos de la interfaz viven en STRINGS.
    ───────────────────────────────────────────────────────────────────────── */
+const STRINGS = {
+  en: {
+    navHome: 'Home', navExperience: 'Experience', navProjects: 'Projects', navContact: 'Contact',
+    openMenu: 'Open menu', viewLinkedin: 'View LinkedIn', working: 'CURRENTLY WORKING WITH',
+    consultant: 'Consultant', viewProjects: 'View Projects', contact: 'Contact',
+    loading: 'Loading data from the imperial database…',
+    timelineTitle: 'Mission Log', timelineSub: 'Timeline · Experience & Education',
+    projectsTitle: 'Operations Base', projectsSub: 'Projects · Select a target',
+    contactTitle: 'Communication Channel', contactSub: 'Send a transmission to the pilot',
+    openEmail: 'Open email client', email: 'Email', force: 'May the Force of Code be with you.',
+    all: 'All categories', category: 'Category', sort: 'Sort by', oldest: 'Oldest first', newest: 'Newest first',
+    previous: 'Previous', next: 'Next', learnMore: 'Learn more →', moreInfo: 'More info',
+    close: 'Close', processing: 'Processing data…', image: 'image', photoOf: 'Photo of',
+    sendEmail: 'Send an email to', language: 'Language',
+    error: '⚠ The data could not be loaded. Check that data.json and dataesp.json are in the project root.',
+    categories: {},
+  },
+  es: {
+    navHome: 'Inicio', navExperience: 'Experiencia', navProjects: 'Proyectos', navContact: 'Contacto',
+    openMenu: 'Abrir menú', viewLinkedin: 'Ver LinkedIn', working: 'ACTUALMENTE TRABAJO CON',
+    consultant: 'Consultor', viewProjects: 'Ver proyectos', contact: 'Contacto',
+    loading: 'Cargando datos desde la base imperial…',
+    timelineTitle: 'Bitácora de Misión', timelineSub: 'Línea de tiempo · Experiencia y Educación',
+    projectsTitle: 'Base de Operaciones', projectsSub: 'Proyectos · Selecciona un objetivo',
+    contactTitle: 'Canal de Comunicación', contactSub: 'Envía una transmisión al piloto',
+    openEmail: 'Abrir correo', email: 'Correo', force: 'Que la Fuerza del Código te acompañe.',
+    all: 'Todas las categorías', category: 'Categoría', sort: 'Ordenar por', oldest: 'Más antiguos primero', newest: 'Más recientes primero',
+    previous: 'Anterior', next: 'Siguiente', learnMore: 'Ver más →', moreInfo: 'Más información',
+    close: 'Cerrar', processing: 'Procesando datos…', image: 'imagen', photoOf: 'Foto de',
+    sendEmail: 'Enviar correo a', language: 'Idioma',
+    error: '⚠ No se pudieron cargar los datos. Verifica que data.json y dataesp.json estén en la raíz del proyecto.',
+    categories: {
+      'AI': 'IA', 'Backend Architecture': 'Arquitectura Backend', 'Computer Vision': 'Visión Artificial',
+      'Consulting': 'Consultoría', 'Data Simulation': 'Simulación de Datos',
+      'Embedded Systems': 'Sistemas Embebidos', 'Game Dev': 'Videojuegos', 'MOBILE': 'Móvil',
+      'Management': 'Gestión', 'POO': 'POO', 'Robotics': 'Robótica',
+    },
+  },
+};
+
+const I18n = (() => {
+  const KEY = 'portfolio-lang';
+  let lang = 'en';
+
+  // 1) lo que eligió el visitante  2) idioma del navegador  3) inglés
+  function detect() {
+    try {
+      const saved = localStorage.getItem(KEY);
+      if (saved === 'es' || saved === 'en') return saved;
+    } catch (_) { /* almacenamiento bloqueado */ }
+    return (navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en';
+  }
+
+  function set(value, remember) {
+    lang = value;
+    if (remember) {
+      try { localStorage.setItem(KEY, value); } catch (_) { /* no pasa nada */ }
+    }
+    document.documentElement.lang = value;
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-label]').forEach(el => {
+      el.setAttribute('aria-label', t(el.dataset.i18nLabel));
+    });
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      const active = b.dataset.lang === value;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', active);
+    });
+  }
+
+  const t        = key => STRINGS[lang][key] ?? key;
+  const category = c   => STRINGS[lang].categories[c] ?? c;
+
+  return { detect, set, t, category, get lang() { return lang; } };
+})();
+
 const Data = (() => {
-  async function load() {
-    const url = './data.json';
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`No se pudo cargar ${url} (${res.status})`);
-    return res.json();
+  const FILES = { en: './data.json', es: './dataesp.json' };
+  const cache = {};
+
+  async function load(lang) {
+    if (!cache[lang]) {
+      const res = await fetch(FILES[lang]);
+      if (!res.ok) throw new Error(`No se pudo cargar ${FILES[lang]} (${res.status})`);
+      cache[lang] = await res.json();
+    }
+    return cache[lang];
   }
   return { load };
 })();
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   NOMBRE: versión corta en celular (cámbiala aquí o con "shortName" en el JSON)
+   ───────────────────────────────────────────────────────────────────────── */
+const SHORT_NAME  = 'Alex Báez';
+const mobileQuery = window.matchMedia('(max-width: 680px)');
+let profile = null; // datos del idioma visible
+
+function renderName() {
+  if (!profile) return;
+  const name = mobileQuery.matches ? (profile.shortName || SHORT_NAME) : profile.name;
+  const introName = document.getElementById('introName');
+  introName.textContent  = name;
+  introName.dataset.text = name; // lo usa el efecto glitch
+  document.getElementById('nav-name').textContent = name;
+}
+mobileQuery.addEventListener('change', renderName);
 
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -119,8 +219,7 @@ const Navbar = (() => {
   const burger   = document.getElementById('navBurger');
   const navLinks = navbar.querySelector('.nav-links');
 
-  function init(name) {
-    document.getElementById('nav-name').textContent = name || 'Portfolio';
+  function init() {
     burger.addEventListener('click', () => {
       const open = navLinks.classList.toggle('open');
       burger.setAttribute('aria-expanded', open);
@@ -138,234 +237,152 @@ const Navbar = (() => {
    4. INTRO — foto, nombre, bio, LinkedIn
    ───────────────────────────────────────────────────────────────────────── */
 const Intro = (() => {
-  function init(data) {
+  function render(data) {
     const photo = document.getElementById('profilePhoto');
-    if (data.photo) { photo.src = data.photo; photo.alt = `Foto de ${data.name}`; }
+    if (data.photo) { photo.src = data.photo; photo.alt = `${I18n.t('photoOf')} ${data.name}`; }
 
     const liOverlay = document.getElementById('linkedinOverlay');
     if (data.linkedinUrl) liOverlay.href = data.linkedinUrl;
 
-    const nameEl = document.getElementById('introName');
-    nameEl.textContent  = data.name || 'Dev Skywalker';
-    nameEl.dataset.text = data.name || 'Dev Skywalker';
-
     document.getElementById('introBio').textContent = data.intro || '';
   }
-  return { init };
+  return { render };
 })();
 
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   5. TIMELINE
-   ─────────────────────────────────────────────────────────────────────────
-   NUEVO: backdrop de bloqueo + ordenamiento ASC / DESC
+   CONTROLES COMPARTIDOS: <select> y carrusel
+   ───────────────────────────────────────────────────────────────────────── */
+
+/** <select> con etiqueta. options = [[valor, claveDeTexto], …] */
+function createSelect({ id, labelKey, icon, options = [], value, onChange }) {
+  const field = document.createElement('div');
+  field.className = 'field';
+  field.innerHTML = `
+    <label class="field-label" for="${id}">
+      <i class="${icon}" aria-hidden="true"></i> <span data-i18n="${labelKey}"></span>
+    </label>
+    <div class="select-wrap"><select id="${id}" class="select"></select></div>
+  `;
+  const select = field.querySelector('select');
+  options.forEach(([val, key]) => {
+    const opt = new Option('', val);
+    opt.dataset.i18n = key;
+    select.add(opt);
+  });
+  if (value) select.value = value;
+  select.addEventListener('change', () => onChange(select.value));
+  return { field, select };
+}
+
+const sortSelect = (id, value, onChange) => createSelect({
+  id, value, onChange, labelKey: 'sort', icon: 'ri-sort-desc',
+  options: [['desc', 'newest'], ['asc', 'oldest']],
+});
+
+/** Botones, contador y barra de progreso para una pista con scroll horizontal */
+function createCarousel(track, controls) {
+  const btnPrev  = controls.querySelector('[data-move="-1"]');
+  const btnNext  = controls.querySelector('[data-move="1"]');
+  const counter  = controls.querySelector('.tl-counter');
+  const progress = controls.querySelector('.tl-progress-bar');
+
+  /** Distancia entre el inicio de una tarjeta y el de la siguiente */
+  function step() {
+    const [a, b] = track.children;
+    return (b && b.offsetLeft - a.offsetLeft) || track.clientWidth || 1;
+  }
+
+  function update() {
+    const total = track.children.length;
+    const max   = track.scrollWidth - track.clientWidth;
+    const atEnd = track.scrollLeft >= max - 2;
+    const shown = Math.max(1, Math.floor((track.clientWidth + 16) / step()));
+    const first = Math.round(track.scrollLeft / step());
+    const last  = atEnd ? total : Math.min(total, first + shown);
+    const from  = atEnd ? Math.max(1, total - shown + 1) : first + 1;
+
+    counter.textContent = from >= last ? `${last} / ${total}` : `${from}–${last} / ${total}`;
+    progress.style.width = `${total ? (last / total) * 100 : 0}%`;
+    btnPrev.disabled = track.scrollLeft <= 2;
+    btnNext.disabled = atEnd;
+  }
+
+  const move     = dir => track.scrollBy({ left: dir * step(), behavior: 'smooth' });
+  const position = ()  => Math.round(track.scrollLeft / step());
+  function goTo(index) {
+    track.scrollTo({ left: index * step(), behavior: 'instant' });
+    update();
+  }
+
+  btnPrev.addEventListener('click', () => move(-1));
+  btnNext.addEventListener('click', () => move(1));
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  track.addEventListener('keydown', e => {
+    if (e.target !== track) return;
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); move(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
+  });
+
+  return { position, goTo };
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   5. TIMELINE — carrusel horizontal de tarjetas
+   Se desliza con el dedo (scroll-snap), con los botones o con las flechas.
    ───────────────────────────────────────────────────────────────────────── */
 const Timeline = (() => {
-  // ── DOM refs ─────────────────────────────────────────────────────────────
   const track    = document.getElementById('timelineTrack');
-  const card     = document.getElementById('timelineCard');
-  const closeBtn = document.getElementById('tlCardClose');
-  const tlDate   = document.getElementById('tlDate');
-  const tlTitle  = document.getElementById('tlTitle');
-  const tlDesc   = document.getElementById('tlDesc');
-  const tlLink   = document.getElementById('tlLink');
+  let carousel = null;
+  let rawItems = [];
+  let sortDir  = 'asc';
 
-  let activeNode  = null;  // nodo DOM activo
-  let activeIndex = -1;    // índice dentro de sortedItems
-  let sortDir     = 'asc'; // orden actual
-  let rawItems    = [];    // datos originales
-  let sortedItems = [];    // items en el orden visible actual
-
-  // ── Construcción del inner track (se llama en init y en cada re-sort) ────
-  function buildTrack(items) {
-    sortedItems = items; // guarda referencia para navegación prev/next
-
-    const oldInner = track.querySelector('.timeline-inner');
-    if (oldInner) oldInner.remove();
-
-    const inner = document.createElement('div');
-    inner.className = 'timeline-inner';
-
-    items.forEach((item, i) => {
-      const node = document.createElement('div');
-      node.className = 'tl-node';
-      node.setAttribute('role', 'button');
-      node.setAttribute('tabindex', '0');
-      node.setAttribute('aria-label', item.title);
-      node.dataset.idx = i; // índice para localizar el nodo desde prev/next
-
-      const dot = document.createElement('div');
-      dot.className = 'tl-dot';
-      dot.style.animationDelay = `${(i % 8) * 0.35}s`;
-
-      const label = document.createElement('span');
-      label.className   = 'tl-dot-label';
-      label.textContent = item.date.split('–')[0].trim();
-
-      node.append(dot, label);
-
-      const openCard = () => showCard(i); // pasa índice en lugar de objeto+nodo
-      node.addEventListener('click', openCard);
-      node.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCard(); }
-      });
-
-      inner.appendChild(node);
-    });
-
-    track.appendChild(inner);
-  }
-
-  // ── Helpers de navegación ─────────────────────────────────────────────────
-
-  /** Marca el nodo en el índice dado como activo (amarillo) y desmarca el resto */
-  function setActiveDot(idx) {
-    track.querySelectorAll('.tl-node').forEach(n => n.classList.remove('tl-node--active'));
-    const target = track.querySelector(`.tl-node[data-idx="${idx}"]`);
-    if (target) {
-      target.classList.add('tl-node--active');
-      // Scroll horizontal del track para que el nodo activo sea visible
-      target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-    }
-  }
-
-  /** Actualiza el estado habilitado/deshabilitado de los botones prev/next */
-  function updateNavBtns() {
-    const btnPrev = card.querySelector('.tl-nav-prev');
-    const btnNext = card.querySelector('.tl-nav-next');
-    if (!btnPrev || !btnNext) return;
-    btnPrev.disabled = activeIndex <= 0;
-    btnNext.disabled = activeIndex >= sortedItems.length - 1;
-  }
-
-  // ── Mostrar tarjeta ───────────────────────────────────────────────────────
-  function showCard(idx) {
-    const item = sortedItems[idx];
-    if (!item) return;
-
-    // Toggle: mismo índice y tarjeta visible → cierra
-    if (activeIndex === idx && !card.classList.contains('hidden')) {
-      hideCard();
-      return;
-    }
-
-    activeIndex = idx;
-    activeNode  = track.querySelector(`.tl-node[data-idx="${idx}"]`);
-
-    // Rellena contenido
-    tlDate.textContent  = item.date;
-    tlTitle.textContent = item.title;
-    tlDesc.textContent  = item.description || '';
-
-    if (item.link) {
-      tlLink.href = item.link;
-      tlLink.classList.remove('hidden');
-    } else {
-      tlLink.classList.add('hidden');
-    }
-
-    // Marca el punto activo en amarillo
-    setActiveDot(idx);
-
-    // Actualiza estado de botones prev/next
-    updateNavBtns();
-
-    // Muestra la tarjeta inline
-    card.classList.remove('hidden');
-    setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
-  }
-
-  // ── Ocultar tarjeta ───────────────────────────────────────────────────────
-  function hideCard() {
-    card.classList.add('hidden');
-    track.querySelectorAll('.tl-node').forEach(n => n.classList.remove('tl-node--active'));
-    activeNode  = null;
-    activeIndex = -1;
-  }
-
-  // ── Barra de ordenamiento ─────────────────────────────────────────────────
-  function buildSortBar(section) {
-    const bar = document.createElement('div');
-    bar.className = 'sort-bar';
-    bar.innerHTML = `
-      <span class="sort-label"><i class="ri-sort-asc"></i> Ordenar:</span>
-      <button class="sort-btn active" data-dir="asc" title="Del evento más antiguo al más reciente">
-        <span class="sort-icon">▲</span> Más antiguo
-      </button>
-      <button class="sort-btn" data-dir="desc" title="Del evento más reciente al más antiguo">
-        <span class="sort-icon">▼</span> Más reciente
-      </button>
-    `;
-
-    bar.addEventListener('click', e => {
-      const btn = e.target.closest('.sort-btn');
-      if (!btn || btn.dataset.dir === sortDir) return;
-
-      sortDir = btn.dataset.dir;
-      bar.querySelectorAll('.sort-btn').forEach(b =>
-        b.classList.toggle('active', b.dataset.dir === sortDir)
-      );
-
-      buildTrack(sortItems(rawItems, sortDir));
-      hideCard(); // cierra tarjeta y limpia estado activo
-    });
-
-    // Inserta la barra justo antes del track de la línea de tiempo
-    section.insertBefore(bar, track);
-  }
-
-  // ── Ordenamiento ──────────────────────────────────────────────────────────
   function sortItems(items, dir) {
-    return [...items].sort((a, b) => {
-      const ta = parseDateToNum(a.date);
-      const tb = parseDateToNum(b.date);
-      return dir === 'asc' ? ta - tb : tb - ta;
-    });
+    const asc = [...items].sort((a, b) => parseDateToNum(a.date) - parseDateToNum(b.date));
+    // Invertir (en vez de reordenar) también voltea los eventos del mismo mes
+    return dir === 'asc' ? asc : asc.reverse();
   }
 
-  // ── Init ──────────────────────────────────────────────────────────────────
-  function init(items) {
+  function createCard(item) {
+    const card = document.createElement('article');
+    card.className = 'tl-card';
+
+    const date  = Object.assign(document.createElement('p'),  { className: 'tl-date',  textContent: item.date });
+    const title = Object.assign(document.createElement('h3'), { className: 'tl-title', textContent: item.title });
+    const desc  = Object.assign(document.createElement('p'),  { className: 'tl-desc',  textContent: item.description || '' });
+    card.append(date, title, desc);
+
+    // "#" es un marcador de posición: no se muestra el botón
+    if (item.link && item.link !== '#') {
+      card.append(Object.assign(document.createElement('a'), {
+        className: 'btn-ghost btn-sm tl-link', textContent: I18n.t('learnMore'),
+        href: item.link, target: '_blank', rel: 'noopener',
+      }));
+    }
+    return card;
+  }
+
+  /** Redibuja las tarjetas; keepPosition conserva el lugar al cambiar de idioma */
+  function draw(keepPosition) {
+    const position = keepPosition && track.children.length ? carousel.position() : 0;
+    track.replaceChildren(...sortItems(rawItems, sortDir).map(createCard));
+    carousel.goTo(position);
+  }
+
+  function render(items) {
     rawItems = items;
-
-    const section = document.getElementById('timeline');
-    buildSortBar(section);
-    buildTrack(sortItems(rawItems, sortDir));
-
-    // Inyecta botones de navegación prev/next dentro de la tarjeta,
-    // antes del botón de cerrar existente
-    const navBar = document.createElement('div');
-    navBar.className = 'tl-nav-bar';
-    navBar.innerHTML = `
-      <button class="tl-nav-btn tl-nav-prev" aria-label="Evento anterior" disabled>
-        ◀ Anterior
-      </button>
-      <button class="tl-nav-btn tl-nav-next" aria-label="Evento siguiente" disabled>
-        Siguiente ▶
-      </button>
-    `;
-    card.appendChild(navBar);
-
-    // Eventos de navegación
-    navBar.querySelector('.tl-nav-prev').addEventListener('click', () => {
-      if (activeIndex > 0) showCard(activeIndex - 1);
-    });
-    navBar.querySelector('.tl-nav-next').addEventListener('click', () => {
-      if (activeIndex < sortedItems.length - 1) showCard(activeIndex + 1);
-    });
-
-    // Mueve la tarjeta al interior de la sección (flujo normal del DOM)
-    section.appendChild(card);
-
-    // Botón × de la tarjeta
-    closeBtn.addEventListener('click', hideCard);
-
-    // ESC cierra la tarjeta
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && !card.classList.contains('hidden')) hideCard();
-    });
+    draw(true);
   }
 
-  return { init };
+  function init() {
+    const toolbar = document.getElementById('timelineToolbar');
+    toolbar.append(sortSelect('timelineSort', sortDir, dir => { sortDir = dir; draw(false); }).field);
+    carousel = createCarousel(track, document.getElementById('timelineControls'));
+  }
+
+  return { init, render };
 })();
 
 
@@ -378,7 +395,9 @@ const Timeline = (() => {
    ───────────────────────────────────────────────────────────────────────── */
 const Projects = (() => {
   const grid      = document.getElementById('projectsGrid');
-  const filterBar = document.getElementById('filterBar');
+
+  let categorySelect = null;
+  let carousel       = null;
 
   let allProjects   = [];
   let currentFilter = 'all';
@@ -391,63 +410,27 @@ const Projects = (() => {
     return [...cats].sort();
   }
 
-  // ── Filtros ───────────────────────────────────────────────────────────────
+  // ── Filtro (las opciones se reconstruyen al cambiar de idioma) ───────────
   function buildFilters(categories) {
-    categories.forEach(cat => {
-      const btn = document.createElement('button');
-      btn.className      = 'filter-btn';
-      btn.dataset.filter = cat;
-      btn.textContent    = cat;
-      filterBar.appendChild(btn);
-    });
-
-    filterBar.addEventListener('click', e => {
-      const btn = e.target.closest('.filter-btn');
-      if (!btn) return;
-      filterBar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentFilter = btn.dataset.filter;
-      renderGrid();
-    });
+    const options = ['all', ...categories].map(cat =>
+      new Option(cat === 'all' ? I18n.t('all') : I18n.category(cat), cat)
+    );
+    categorySelect.replaceChildren(...options);
+    categorySelect.value = currentFilter;
   }
 
-  // ── Barra de ordenamiento ─────────────────────────────────────────────────
-  function buildSortBar() {
-    const section = document.getElementById('projects');
-    const bar = document.createElement('div');
-    bar.className = 'sort-bar';
-    bar.innerHTML = `
-      <span class="sort-label"><i class="ri-sort-asc"></i> Sort:</span>
-      <button class="sort-btn" data-dir="asc" title="Oldest project first">
-        <span class="sort-icon">▲</span> Oldest
-      </button>
-      <button class="sort-btn active" data-dir="desc" title="Most recent project first">
-        <span class="sort-icon">▼</span> Most recent
-      </button>
-    `;
-
-    bar.addEventListener('click', e => {
-      const btn = e.target.closest('.sort-btn');
-      if (!btn || btn.dataset.dir === sortDir) return;
-      sortDir = btn.dataset.dir;
-      bar.querySelectorAll('.sort-btn').forEach(b =>
-        b.classList.toggle('active', b.dataset.dir === sortDir)
-      );
-      renderGrid();
-    });
-
-    // Inserta antes del filterBar (que ya existe en el HTML)
-    section.insertBefore(bar, filterBar);
+  // ── Orden: fecha de fin y, en empate, fecha de inicio ─────────────────────
+  function sortProjects(projects, dir) {
+    const asc = [...projects].sort((a, b) =>
+      parseDateToNum(a.endDate)   - parseDateToNum(b.endDate) ||
+      parseDateToNum(a.startDate) - parseDateToNum(b.startDate)
+    );
+    return dir === 'asc' ? asc : asc.reverse();
   }
 
   // ── Render ────────────────────────────────────────────────────────────────
-  function renderGrid() {
-    // Ordena por endDate (usa parseDateToNum para parsear la fecha)
-    const sorted = [...allProjects].sort((a, b) => {
-      const ta = parseDateToNum(a.endDate || '');
-      const tb = parseDateToNum(b.endDate || '');
-      return sortDir === 'asc' ? ta - tb : tb - ta;
-    });
+  function renderGrid(position = 0) {
+    const sorted = sortProjects(allProjects, sortDir);
 
     // Filtra por categoría
     const visible = currentFilter === 'all'
@@ -456,6 +439,7 @@ const Projects = (() => {
 
     grid.innerHTML = '';
     visible.forEach(p => grid.appendChild(createCard(p)));
+    carousel.goTo(position);
   }
 
   // ── Tarjeta ───────────────────────────────────────────────────────────────
@@ -466,19 +450,19 @@ const Projects = (() => {
     card.dataset.categories = project.category.join(',');
 
     const badges = project.category
-      .map(c => `<span class="cat-badge">${c}</span>`)
+      .map(c => `<span class="cat-badge">${I18n.category(c)}</span>`)
       .join('');
 
     card.innerHTML = `
-      <img src="${project.thumb}" alt="${project.title}" loading="lazy" />
+      <img src="${project.thumb}" alt="${project.title.replace(/"/g, '&quot;')}" loading="lazy" />
       <div class="project-card-overlay">
         <div class="project-cat-badges">${badges}</div>
         <h3 class="project-title">${project.title}</h3>
         <p class="project-short">${project.shortDesc}</p>
         <button class="project-more-btn"
                 data-id="${project.id}"
-                aria-label="Más información sobre ${project.title}">
-          Más información
+                aria-label="${I18n.t('moreInfo')}: ${project.title.replace(/"/g, '&quot;')}">
+          ${I18n.t('moreInfo')}
         </button>
       </div>
     `;
@@ -486,17 +470,26 @@ const Projects = (() => {
     return card;
   }
 
-  // ── Init ──────────────────────────────────────────────────────────────────
-  function init(projects) {
-    // Añade _idx = índice del array original (orden cronológico del autor)
-    allProjects = projects.map((p, i) => ({ ...p, _idx: i }));
+  // ── Render por idioma / Init (una sola vez) ──────────────────────────────
+  function render(projects) {
+    const position = grid.children.length ? carousel.position() : 0;
+    allProjects = projects;
+    buildFilters(gatherCategories(projects));
+    renderGrid(position);
+  }
 
-    buildSortBar();
+  function init() {
+    const category = createSelect({
+      id: 'projectCategory', labelKey: 'category', icon: 'ri-filter-3-line',
+      onChange: value => { currentFilter = value; renderGrid(); },
+    });
+    categorySelect = category.select;
 
-    const categories = gatherCategories(projects);
-    buildFilters(categories);
-
-    renderGrid();
+    document.getElementById('projectsToolbar').append(
+      category.field,
+      sortSelect('projectSort', sortDir, dir => { sortDir = dir; renderGrid(); }).field
+    );
+    carousel = createCarousel(grid, document.getElementById('projectsControls'));
 
     // Delegación de eventos → "Más información"
     grid.addEventListener('click', e => {
@@ -507,7 +500,7 @@ const Projects = (() => {
     });
   }
 
-  return { init };
+  return { init, render };
 })();
 
 
@@ -531,13 +524,13 @@ const ProjectDetail = (() => {
     if (p.mediaType === 'youtube') {
       return `<iframe
         src="https://www.youtube.com/embed/${p.mediaSrc}?rel=0&modestbranding=1"
-        title="${p.title}"
+        title="${p.title.replace(/"/g, '&quot;')}"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowfullscreen></iframe>`;
     }
 
     // ── Arreglo de imágenes → carrusel ───────────────────────────────────────
-    if (p.mediaType === 'images' && Array.isArray(p.mediaSrc) && p.mediaSrc.length > 1) {
+    if (Array.isArray(p.mediaSrc) && p.mediaSrc.length > 1) {
       const carouselId = `carousel-${p.id}`;
 
       const indicators = p.mediaSrc.map((_, i) => `
@@ -550,21 +543,21 @@ const ProjectDetail = (() => {
 
       const slides = p.mediaSrc.map((src, i) => `
         <div class="sw-carousel-item ${i === 0 ? 'active' : ''}">
-          <img src="${src}" alt="${p.title} — imagen ${i + 1}" loading="lazy" />
+          <img src="${src}" alt="${p.title.replace(/"/g, '&quot;')} — ${I18n.t('image')} ${i + 1}" loading="lazy" />
         </div>`).join('');
 
       return `
         <div class="sw-carousel" id="${carouselId}" data-active="0">
           <div class="sw-carousel-track">${slides}</div>
-          <button class="sw-carousel-ctrl sw-carousel-prev" aria-label="Anterior">&#8249;</button>
-          <button class="sw-carousel-ctrl sw-carousel-next" aria-label="Siguiente">&#8250;</button>
+          <button class="sw-carousel-ctrl sw-carousel-prev" aria-label="${I18n.t('previous')}">&#8249;</button>
+          <button class="sw-carousel-ctrl sw-carousel-next" aria-label="${I18n.t('next')}">&#8250;</button>
           <div class="sw-carousel-indicators">${indicators}</div>
         </div>`;
     }
 
     // ── Imagen única (string o array de 1 elemento) ──────────────────────────
     const src = Array.isArray(p.mediaSrc) ? p.mediaSrc[0] : p.mediaSrc;
-    return `<img src="${src}" alt="${p.title}" loading="lazy" />`;
+    return `<img src="${src}" alt="${p.title.replace(/"/g, '&quot;')}" loading="lazy" />`;
   }
 
   /** Inicializa el carrusel Star Wars inyectado en el panel */
@@ -610,7 +603,7 @@ const ProjectDetail = (() => {
   }
 
   function showSpinner() {
-    pdMedia.innerHTML = `<div class="pd-processing"><div class="spinner"></div><span>Procesando datos…</span></div>`;
+    pdMedia.innerHTML = `<div class="pd-processing"><div class="spinner"></div><span>${I18n.t('processing')}</span></div>`;
     pdRole.textContent = pdTitle.textContent = '…';
     pdDesc.textContent = ''; pdTech.innerHTML = '';
   }
@@ -657,17 +650,21 @@ const ProjectDetail = (() => {
    8. CONTACT
    ───────────────────────────────────────────────────────────────────────── */
 const Contact = (() => {
-  function init(data) {
-    const envelope = document.getElementById('envelopeBtn');
-    if (data.email) {
-      envelope.addEventListener('click', () => { window.location.href = `mailto:${data.email}`; });
-      envelope.style.cursor = 'pointer';
-      envelope.title = `Enviar correo a ${data.email}`;
-    }
-    const waLink = document.getElementById('waLink');
-    if (data.whatsappUrl) waLink.href = data.whatsappUrl;
+  const envelope = document.getElementById('envelopeBtn');
+  let email = '';
+
+  function init() {
+    envelope.addEventListener('click', () => {
+      if (email) window.location.href = `mailto:${email}`;
+    });
   }
-  return { init };
+
+  function render(data) {
+    email = data.email || '';
+    if (email) envelope.title = `${I18n.t('sendEmail')} ${email}`;
+    if (data.whatsappUrl) document.getElementById('waLink').href = data.whatsappUrl;
+  }
+  return { init, render };
 })();
 
 
@@ -675,34 +672,54 @@ const Contact = (() => {
    9. FOOTER
    ───────────────────────────────────────────────────────────────────────── */
 const Footer = (() => {
-  function init(name) {
+  function render(name) {
     document.getElementById('footerYear').textContent = new Date().getFullYear();
     document.getElementById('footerName').textContent = name || 'Portfolio';
   }
-  return { init };
+  return { render };
 })();
 
 
 /* ─────────────────────────────────────────────────────────────────────────────
    BOOTSTRAP
    ───────────────────────────────────────────────────────────────────────── */
-(async () => {
+let requestedLang = null;
+
+async function showLanguage(lang, remember = false) {
+  requestedLang = lang;
   try {
-    StarField.init();
-    ProjectDetail.init();
+    const data = await Data.load(lang);
+    if (lang !== requestedLang) return; // el usuario ya pidió otro idioma
 
-    const data = await Data.load();
-
-    Navbar.init(data.name);
-    Intro.init(data);
-    Timeline.init(data.timeline || []);
-    Projects.init(data.projects || []);
-    Contact.init(data);
-    Footer.init(data.name);
-
+    I18n.set(lang, remember);
+    profile = data;
+    renderName();
+    Intro.render(data);
+    Timeline.render(data.timeline || []);
+    Projects.render(data.projects || []);
+    Contact.render(data);
+    Footer.render(data.name);
   } catch (err) {
-    console.error('[Portfolio] Error al cargar data.json:', err);
+    console.error('[Portfolio] Error al cargar los datos:', err);
     const bio = document.getElementById('introBio');
-    if (bio) bio.textContent = '⚠ No se pudieron cargar los datos. Verifica que data.json esté en la raíz del proyecto.';
+    if (bio) bio.textContent = STRINGS[lang].error;
   }
+}
+
+(() => {
+  StarField.init();
+  ProjectDetail.init();
+  Navbar.init();
+  Timeline.init();
+  Projects.init();
+  Contact.init();
+
+  document.getElementById('langSwitch').addEventListener('click', e => {
+    const btn = e.target.closest('.lang-btn');
+    if (btn && btn.dataset.lang !== I18n.lang) showLanguage(btn.dataset.lang, true);
+  });
+
+  const lang = I18n.detect();
+  I18n.set(lang, false);
+  showLanguage(lang);
 })();

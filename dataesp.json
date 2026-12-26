@@ -1,0 +1,787 @@
+{
+  "name": "Ángel Alexander Báez Flores",
+  "linkedinUrl": "https://linkedin.com/in/ángel-alexander-báez-flores",
+  "whatsappUrl": "https://wa.me/527775951372",
+  "email": "angel.alexanderbaezflores@gmail.com",
+  "photo": "img/foto_perfil.jpg",
+  "intro": "Full Stack Software Engineer y estudiante de Ingeniería en Tecnologías Computacionales en el Tecnológico de Monterrey (graduación en 2027), con experiencia en IBM México, el propio Tec, CICATA-IPN y startups. Desarrollo soluciones de extremo a extremo con TypeScript, React, Angular y Node.js: APIs REST, bases de datos relacionales y despliegues con AWS y Docker. He modernizado un sistema institucional legacy, liderado equipos ágiles como Scrum Master y dirigido el área técnica de una startup Web3, con proyectos adicionales en Machine Learning, visión artificial e IoT. Certificado en SAP HANA FIN FI, combino capacidad técnica y análisis de negocio para convertir necesidades reales en software funcional.",
+  "timeline": [
+    {
+      "date": "Ago 2020",
+      "title": "Ingreso al CECyTE",
+      "description": "Inicio de mis estudios de nivel medio superior en el Colegio de Estudios Científicos y Tecnológicos (CECyTE).",
+      "link": "https://drive.google.com/file/d/1WUiutxbMCjTD3KlJRFYtYspi8iUoklRW/view?usp=drive_link"
+    },
+    {
+      "date": "Mar 2022",
+      "title": "Servicio Social – RLCR V1.0",
+      "description": "Conclusión del servicio social con el proyecto RLCR v1.0.",
+      "link": "https://drive.google.com/file/d/1Ky_tjOFoOjySAlFu-EN8Dh6tk2C8XVuM/view?usp=sharing"
+    },
+    {
+      "date": "Dic 2022",
+      "title": "Prácticas Profesionales en Giramo S.A. de C.V.",
+      "description": "Conclusión de prácticas profesionales como desarrollador Full Stack.",
+      "link": "https://drive.google.com/file/d/1RJVyskGVtoFSPJgx_K3C9Ep_kOZ2OBk1/view?usp=sharing"
+    },
+    {
+      "date": "Mar 2023",
+      "title": "3er Lugar – Feria de Ciencias",
+      "description": "Tercer lugar en la Feria de Ciencias nacional del CECyT.",
+      "link": "https://drive.google.com/file/d/1F2953DvED0es-PFOif8kFCH5uAAm19iI/view?usp=sharing"
+    },
+    {
+      "date": "Mar 2023",
+      "title": "Certificación en Backend",
+      "description": "Certificación otorgada por la Fundación Carlos Slim en la plataforma Capacítate para el Empleo.",
+      "link": "https://drive.google.com/file/d/1G05VN3IZNngrnETEsu7C53lgFl1GLNHB/view?usp=sharing"
+    },
+    {
+      "date": "Abr 2023",
+      "title": "Certificación en Frontend",
+      "description": "Certificación otorgada por la Fundación Carlos Slim en la plataforma Capacítate para el Empleo.",
+      "link": "https://drive.google.com/file/d/1vJSDo5CfYSN3PC77Vs3eGJx9JG_0nkJx/view?usp=sharing"
+    },
+    {
+      "date": "Jun 2023",
+      "title": "Egreso del CECyTE como Técnico en Programación",
+      "description": "Conclusión del bachillerato con la especialidad de Técnico en Programación.",
+      "link": "https://drive.google.com/file/d/11fI-Q2QpWXGJtDRL7kXrpRvszCd2f_Y1/view?usp=sharing"
+    },
+    {
+      "date": "Jun 2023",
+      "title": "Certificación de Técnico en Seguridad Informática (Análisis de Riesgos)",
+      "description": "Certificación otorgada por la Fundación Carlos Slim en la plataforma Capacítate para el Empleo.",
+      "link": "https://drive.google.com/file/d/1uCDaLkK5bYTpMj_m4NX6ZiTa2DsxEhGj/view?usp=sharing"
+    },
+    {
+      "date": "Ago 2023",
+      "title": "Ingreso al Tecnológico de Monterrey",
+      "description": "Inicio de la carrera de Ingeniería en Tecnologías Computacionales.",
+      "link": "https://drive.google.com/file/d/1PfELfSGALDq_J14ZTaHdA8vBZaZzrxkE/view?usp=sharing"
+    },
+    {
+      "date": "Oct 2023",
+      "title": "HACK-ATHON 12.ª Edición",
+      "description": "Participación en la 12.ª edición del HACK-ATHON Morelos de Major League Hacking.",
+      "link": "https://drive.google.com/file/d/1c855k6g_ghqm-qMU-xlBN8P8cJsBsxDk/view?usp=sharing"
+    },
+    {
+      "date": "Ene 2024",
+      "title": "Líder Técnico en Hubby",
+      "description": "Inicio del liderazgo de los equipos de frontend, backend, bases de datos y UI/UX de una startup Web3.",
+      "link": "#"
+    },
+    {
+      "date": "May 2024",
+      "title": "HACK-ATHON 13.ª Edición",
+      "description": "Participación en la 13.ª edición del HACK-ATHON Morelos de Major League Hacking.",
+      "link": "https://drive.google.com/file/d/1U6sdgnwWG7xnTEjPurFaRU-2uB4fIG7y/view?usp=sharing"
+    },
+    {
+      "date": "Ago 2024",
+      "title": "Líder de Base de Datos en Search Finder",
+      "description": "Liderazgo de la arquitectura de datos de una plataforma de publicaciones científicas y becas.",
+      "link": "#"
+    },
+    {
+      "date": "Feb 2025",
+      "title": "Consultoría para Little Avocados Montessori UK",
+      "description": "Lanzamiento del sitio web oficial de una institución educativa en el Reino Unido.",
+      "link": "https://www.littleavocadosmontessori.co.uk/"
+    },
+    {
+      "date": "Mar 2025",
+      "title": "Certificación Scrum Fundamentals",
+      "description": "Certificación otorgada por SCRUMstudy.",
+      "link": "https://drive.google.com/file/d/1Ygz7U69JBZ5jOj-RpfUElKkwfKe6sGB9/view?usp=sharing"
+    },
+    {
+      "date": "Jun 2025",
+      "title": "Reconocimiento Aulify – Arcane Codex",
+      "description": "Reconocimiento de Aulify por desempeño sobresaliente en el proyecto Arcane Codex.",
+      "link": "https://drive.google.com/file/d/1_UqUYRW-3FJef216V3Hp7O4tDtzlEKbS/view?usp=sharing"
+    },
+    {
+      "date": "Jun 2025",
+      "title": "Certificación en Gestión de Proyectos y Metodologías Ágiles",
+      "description": "Certificación otorgada por Santander Open Academy.",
+      "link": "https://drive.google.com/file/d/1CdhdTFyd9yTpf1pnF5ZaL8A_zZx_n3-w/view?usp=sharing"
+    },
+    {
+      "date": "Ago 2025",
+      "title": "Practicante de Ingeniería de Software en el Tecnológico de Monterrey",
+      "description": "Inicio de la modernización de un sistema institucional legacy como practicante Full Stack.",
+      "link": "#"
+    },
+    {
+      "date": "Oct 2025",
+      "title": "Desarrollador Backend en MAC Computadoras",
+      "description": "Entrega de una API REST en AWS para un sistema de gestión de tickets.",
+      "link": "https://drive.google.com/file/d/1AtJw4Czw8LJTFCcf9557X9KNkX-qjd5F/view?usp=sharing"
+    },
+    {
+      "date": "Ene 2026",
+      "title": "Scrum Master y Desarrollador Full Stack en CICATA",
+      "description": "Inicio del liderazgo en el desarrollo de una plataforma de certificados académicos.",
+      "link": "#"
+    },
+    {
+      "date": "Abr 2026",
+      "title": "Certificación Copilot: Domina la IA en Microsoft 365",
+      "description": "Certificación otorgada por Santander Open Academy.",
+      "link": "https://drive.google.com/file/d/1FtanrIypxcuCqvDbtTF2rJi1wzOdYRec/view?usp=sharing"
+    },
+    {
+      "date": "Abr 2026",
+      "title": "Certificación en Prompting Responsable de IA: Maximiza la IA en tu Negocio",
+      "description": "Certificación otorgada por Santander Open Academy.",
+      "link": "https://drive.google.com/file/d/1Ei5Vj-hKWU0DBm5y1lC_8tVDtKN3e8Rb/view?usp=sharing"
+    },
+    {
+      "date": "Abr 2026",
+      "title": "Beca Estándar – Talent Land MX 2026",
+      "description": "Beca otorgada por la Secretaría de Ciencia, Humanidades, Tecnología e Innovación.",
+      "link": "https://drive.google.com/file/d/1ZmeCDp7vdoxOlwZufdmJa_4_3NhZQfIy/view?usp=sharing"
+    },
+    {
+      "date": "May 2026",
+      "title": "Certificación Scrum for DevOps Fundamentals",
+      "description": "Certificación otorgada por SCRUMstudy.",
+      "link": "https://drive.google.com/file/d/1f9-OjBn-sWukbgEkCNHhUEb-XD5-9VuC/view?usp=sharing"
+    },
+    {
+      "date": "Jun 2026",
+      "title": "Certificación en Fundamentos de Análisis de Negocio con IA",
+      "description": "Certificación otorgada por SCRUMstudy.",
+      "link": "https://drive.google.com/file/d/1aVL1ezEclQxCdCl0vjV453s-SE-pqJtL/view?usp=sharing"
+    },
+    {
+      "date": "Jun 2026",
+      "title": "Practicante de Consultoría SAP en IBM México",
+      "description": "Inicio de prácticas de consultoría enfocadas en transformación digital y metodologías ágiles.",
+      "link": "#"
+    },
+    {
+      "date": "Jul 2026",
+      "title": "Certificación en Gestión del Tiempo",
+      "description": "Certificación otorgada por Harvard Business Impact en colaboración con IBM.",
+      "link": "https://drive.google.com/file/d/1X2Zo-wqXycM6OZUQRYYPVtLOQgVi3rYH/view?usp=sharing"
+    },
+    {
+      "date": "Jul 2026",
+      "title": "Cómo construir tu red profesional",
+      "description": "Certificación otorgada por Udemy en colaboración con IBM.",
+      "link": "https://drive.google.com/file/d/1umKAtuZVinnvrEhX0hog_Eld9LIdHZvs/view?usp=sharing"
+    },
+    {
+      "date": "Jul 2026",
+      "title": "Escucha activa con empatía: habilidades para recibir retroalimentación",
+      "description": "Certificación otorgada por Udemy en colaboración con IBM.",
+      "link": "https://drive.google.com/file/d/1Ib9-wvtQIbfAbt_cKE3aPcPPWYwhpVzb/view?usp=sharing"
+    },
+    {
+      "date": "Jul 2026",
+      "title": "Etiqueta de negocios: el profesional impecable",
+      "description": "Certificación otorgada por Udemy en colaboración con IBM.",
+      "link": "https://drive.google.com/file/d/1JFTMop0YnrK936LZYEBstS5e5zn5ps1X/view?usp=sharing"
+    },
+    {
+      "date": "Oct 2026",
+      "title": "Certificación SAP HANA FIN FI – Package Consultant",
+      "description": "Certificación oficial de SAP obtenida en SAP Learning como parte de la formación de IBM.",
+      "link": "#"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-0",
+      "category": [
+        "Robotics"
+      ],
+      "title": "Proyecto de Servicio Social (Robot Barredora)",
+      "shortDesc": "Robot barredora/aspiradora de bajo costo (alrededor de $250 MXN), hecho con materiales reciclados y controlado por Wi-Fi.",
+      "role": "Ingeniero de Robótica",
+      "fullDesc": "Diseñé, simulé en Tinkercad, programé y construí un prototipo funcional con materiales reciclados. Programé el ESP32 en C++ (Arduino IDE) para la conectividad inalámbrica y el control de actuadores, y lo documenté con esquemáticos y un manual de operación y ensamblaje.",
+      "tech": [
+        "ESP32",
+        "C++",
+        "Arduino IDE",
+        "Tinkercad"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "img/RobotServicio.png",
+      "thumb": "img/RobotServicio.png",
+      "startDate": "Sep 2021",
+      "endDate": "Mar 2022"
+    },
+    {
+      "id": "proj-1",
+      "category": [
+        "WEB",
+        "Fullstack"
+      ],
+      "title": "Prácticas en Giramo S.A. de C.V.",
+      "shortDesc": "Plataforma web que digitalizó el control de obra manual de una constructora.",
+      "role": "Desarrollador Full Stack",
+      "fullDesc": "Construí la plataforma de principio a fin en un equipo de dos desarrolladores, sustituyendo el registro en papel. Diseñé la base de datos MySQL y las APIs REST, e integré un algoritmo de reconocimiento de patrones para identificar fallas de materiales por proveedor, desempeño de gerentes de obra y áreas de oportunidad.",
+      "tech": [
+        "HTML",
+        "CSS",
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "PHP",
+        "JavaScript",
+        "REST API",
+        "MySQL"
+      ],
+      "mediaType": "images",
+      "mediaSrc": [
+        "img/giramo.png",
+        "img/giramo2.png"
+      ],
+      "thumb": "img/giramo.png",
+      "startDate": "Jul 2022",
+      "endDate": "Dic 2022"
+    },
+    {
+      "id": "proj-2",
+      "category": [
+        "Game Dev"
+      ],
+      "title": "Proyecto Académico \"Halo 2D Aventuras\"",
+      "shortDesc": "Videojuego shooter 2D y motor propio creados desde cero en Python.",
+      "role": "Desarrollador de Videojuegos",
+      "fullDesc": "Diseñé y programé el motor y la lógica del juego con Python y Pygame: gestión de estados, físicas de colisión y sprites animados con POO. Incluye un modo historia de varios niveles y un modo supervivencia inspirado en el final de Halo: Reach.",
+      "tech": [
+        "Python",
+        "Pygame"
+      ],
+      "mediaType": "images",
+      "mediaSrc": [
+        "img/halo1.png",
+        "img/halo2.png",
+        "img/halo3.png"
+      ],
+      "thumb": "img/halo1.png",
+      "startDate": "Ago 2023",
+      "endDate": "Dic 2023"
+    },
+    {
+      "id": "proj-3",
+      "category": [
+        "Data Simulation"
+      ],
+      "title": "Proyecto Académico \"DoomsDay\"",
+      "shortDesc": "Simulación orbital estocástica en Python para evaluar el riesgo de impacto de asteroides.",
+      "role": "Ingeniero de Simulación",
+      "fullDesc": "Programé una simulación estocástica basada en la gravitación universal y la mecánica orbital, analizando masa, trayectoria y velocidad, con visualización dinámica de la evolución de las órbitas.",
+      "tech": [
+        "Python"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "img/doomsday.png",
+      "thumb": "img/doomsday.png",
+      "startDate": "Oct 2024",
+      "endDate": "Dic 2024"
+    },
+    {
+      "id": "proj-4",
+      "category": [
+        "Data Simulation"
+      ],
+      "title": "Proyecto Académico \"Salto en Bungee\"",
+      "shortDesc": "Simulador en tiempo real de un salto en bungee en MATLAB.",
+      "role": "Ingeniero de Simulación",
+      "fullDesc": "Resolví ecuaciones diferenciales de segundo orden con caída libre, Ley de Hooke y resistencia del aire para predecir el punto máximo de estiramiento. La interfaz permite ajustar variables sin detener la simulación.",
+      "tech": [
+        "MATLAB"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "img/bungee.png",
+      "thumb": "img/bungee.png",
+      "startDate": "Oct 2024",
+      "endDate": "Dic 2024"
+    },
+    {
+      "id": "proj-5",
+      "category": [
+        "WEB",
+        "Fullstack",
+        "Management"
+      ],
+      "title": "HealthFinder – Hackathon MLH (HackMorelos)",
+      "shortDesc": "Plataforma web HealthTech para buscar medicamentos y servicios clínicos cercanos y comparar precios por geolocalización.",
+      "role": "Desarrollador Backend y Scrum Master",
+      "fullDesc": "Lideré al equipo con Scrum para construir el MVP del hackathon. Diseñé e implementé el backend con Node.js y Express.js, modelé la base de datos en MySQL e integré mapas con Leaflet.",
+      "tech": [
+        "HTML",
+        "CSS",
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "JavaScript",
+        "REST API",
+        "MySQL",
+        "Leaflet",
+        "Jira"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "img/HealthFinder.png",
+      "thumb": "img/HealthFinder.png",
+      "startDate": "Oct 2023",
+      "endDate": "Oct 2023"
+    },
+    {
+      "id": "proj-6",
+      "category": [
+        "WEB",
+        "Fullstack"
+      ],
+      "title": "Servicio Social – Tribunal Unitario de Justicia para Adolescentes",
+      "shortDesc": "Sitio institucional, juego educativo sobre derechos y soporte tecnológico para un tribunal de justicia para adolescentes.",
+      "role": "Ingeniero de Software",
+      "fullDesc": "Diseñé y desarrollé una página web estática con HTML5, CSS3 y JavaScript, creé un juego web estilo \"100 Mexicanos Dijeron\" para enseñar a los adolescentes sus derechos y configuré acceso remoto y redes en los equipos internos.",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "img/tujpa.png",
+      "thumb": "img/tujpa.png",
+      "startDate": "Jul 2024",
+      "endDate": "Jul 2025"
+    },
+    {
+      "id": "proj-7",
+      "category": [
+        "Data Simulation"
+      ],
+      "title": "Proyecto Académico \"Erupción Volcánica\"",
+      "shortDesc": "Simulación de protección civil que modela proyectiles volcánicos para determinar zonas de seguridad.",
+      "role": "Ingeniero de Simulación",
+      "fullDesc": "Desarrollé en MATLAB un modelo numérico de trayectorias balísticas con resistencia del aire y gravedad variable, con visualización dinámica de distintos escenarios eruptivos.",
+      "tech": [
+        "MATLAB"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "img/erupcionvolcanica.png",
+      "thumb": "img/erupcionvolcanica.png",
+      "startDate": "Oct 2024",
+      "endDate": "Dic 2024"
+    },
+    {
+      "id": "proj-8",
+      "category": [
+        "Data Simulation"
+      ],
+      "title": "Proyecto Académico \"Freno Magnético\"",
+      "shortDesc": "Simulación de frenado electromagnético para atracciones mecánicas.",
+      "role": "Ingeniero de Simulación",
+      "fullDesc": "Modelé en MATLAB la desaceleración por corrientes de Foucault con las leyes de Faraday y Lenz, con una simulación visual para evaluar la eficiencia y seguridad del frenado.",
+      "tech": [
+        "MATLAB"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "img/frenomagnetico.png",
+      "thumb": "img/frenomagnetico.png",
+      "startDate": "Oct 2024",
+      "endDate": "Dic 2024"
+    },
+    {
+      "id": "proj-9",
+      "category": [
+        "POO"
+      ],
+      "title": "Proyecto Académico \"Servicio de Streaming\"",
+      "shortDesc": "Arquitectura escalable de streaming multimedia diseñada con POO.",
+      "role": "Ingeniero de Software",
+      "fullDesc": "Diseñé en C++ la arquitectura para la gestión de usuarios y contenido, la documenté con diagramas de clases UML e integré servicios REST con Node.js y Express.js.",
+      "tech": [
+        "C++",
+        "UML",
+        "Node.js",
+        "Express.js",
+        "REST API"
+      ],
+      "mediaType": "image",
+      "mediaSrc": [
+        "img/POO.png",
+        "img/POO2.png"
+      ],
+      "thumb": "img/POO.png",
+      "startDate": "Ene 2024",
+      "endDate": "Jun 2024"
+    },
+    {
+      "id": "proj-10",
+      "category": [
+        "Data Simulation"
+      ],
+      "title": "Proyecto Académico \"Propagación de Malaria\"",
+      "shortDesc": "Simulación en MATLAB de la transmisión de malaria con el modelo Ross-Macdonald.",
+      "role": "Ingeniero de Simulación",
+      "fullDesc": "Implementé sistemas de ecuaciones diferenciales ordinarias y el análisis de la tasa de reproducción básica (R₀) para proyectar tasas de infección y evaluar intervenciones de salud pública.",
+      "tech": [
+        "MATLAB"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "img/malaria.png",
+      "thumb": "img/malaria.png",
+      "startDate": "Oct 2024",
+      "endDate": "Dic 2024"
+    },
+    {
+      "id": "proj-11",
+      "category": [
+        "Data Simulation"
+      ],
+      "title": "Proyecto Académico \"Paraboloide Hiperbólico\"",
+      "shortDesc": "Modelo dinámico en MATLAB de una capilla con techo de paraboloide hiperbólico.",
+      "role": "Ingeniero de Simulación",
+      "fullDesc": "Usé integrales triples para calcular concreto, cimbra, polines y volumen de aire interno. Las dimensiones del techo se ajustan y actualizan al instante la vista 3D y los valores.",
+      "tech": [
+        "MATLAB"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "img/paraboloidehiperbolico.png",
+      "thumb": "img/paraboloidehiperbolico.png",
+      "startDate": "Oct 2024",
+      "endDate": "Dic 2024"
+    },
+    {
+      "id": "proj-12",
+      "category": [
+        "Computer Vision"
+      ],
+      "title": "Proyecto Académico \"Procesador de Imágenes\"",
+      "shortDesc": "Aplicación de escritorio para comparar algoritmos de detección de bordes.",
+      "role": "Ingeniero de Software",
+      "fullDesc": "Desarrollé en Python, con interfaz en Tkinter, los algoritmos Canny, Sobel, Prewitt y Roberts, con filtros gaussianos, supresión no máxima y binarización dinámica.",
+      "tech": [
+        "Python",
+        "Tkinter"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "img/procesadorimg.png",
+      "thumb": "img/procesadorimg.png",
+      "startDate": "Oct 2024",
+      "endDate": "Dic 2024"
+    },
+    {
+      "id": "proj-13",
+      "category": [
+        "Embedded Systems"
+      ],
+      "title": "Proyecto Académico \"Simulación de Computadora Automotriz de 16 bits\"",
+      "shortDesc": "Simulación de la computadora a bordo de un automóvil en Ensamblador de 16 bits.",
+      "role": "Ingeniero de Software",
+      "fullDesc": "Implementé la lógica de monitoreo y control de los sensores y sistemas del vehículo, con gestión de registros, memoria y visualización de estados en un simulador de arquitectura de 16 bits.",
+      "tech": [
+        "Assembly (16-bit)"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "img/ensamblador.png",
+      "thumb": "img/ensamblador.png",
+      "startDate": "Ago 2024",
+      "endDate": "Oct 2024"
+    },
+    {
+      "id": "proj-14",
+      "category": [
+        "IoT",
+        "WEB",
+        "Fullstack"
+      ],
+      "title": "Proyecto Académico \"ComposTech\"",
+      "shortDesc": "Compostadora inteligente con sensores, control automatizado y dashboard en la nube.",
+      "role": "Desarrollador IoT Full Stack y Scrum Master",
+      "fullDesc": "Construí el equipo y programé el ESP32-S3 (C++/Arduino) con sensores de temperatura, humedad y pH, bomba y motores. Desarrollé la API REST con Node.js/Express.js, la base de datos MySQL y el dashboard web desplegado en AWS, gestionado con Scrum y WBS en Jira.",
+      "tech": [
+        "ESP32-S3",
+        "C++",
+        "Arduino IDE",
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "JavaScript",
+        "REST API",
+        "MySQL",
+        "AWS",
+        "Jira"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "img/compostech.png",
+      "thumb": "img/compostech.png",
+      "startDate": "Ago 2024",
+      "endDate": "Dic 2024"
+    },
+    {
+      "id": "proj-15",
+      "category": [
+        "WEB",
+        "Game Dev",
+        "Fullstack",
+        "Management"
+      ],
+      "title": "Arcane Codex – Aulify",
+      "shortDesc": "Videojuego educativo de matemáticas (Unity WebGL) integrado a un dashboard web, reconocido por Aulify.",
+      "role": "Desarrollador Líder Full Stack y de Videojuegos / Scrum Master",
+      "fullDesc": "Desarrollé el videojuego en Unity (C#) y un dashboard con control de acceso por roles para padres, niños y administradores con React.js, Node.js, Express.js y MySQL. Desplegué todo el ecosistema en AWS y gestioné al equipo con Scrum.",
+      "tech": [
+        "C#",
+        "Unity 3D",
+        "WebGL",
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "JavaScript",
+        "REST API",
+        "MySQL",
+        "AWS",
+        "Jira"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "img/arcanecodex.png",
+      "thumb": "img/arcanecodex.png",
+      "startDate": "Ene 2025",
+      "endDate": "Jun 2025"
+    },
+    {
+      "id": "proj-16",
+      "category": [
+        "Robotics"
+      ],
+      "title": "Robot Sumo (Competencia Regional)",
+      "shortDesc": "Robot de combate con modos autónomo y remoto seleccionables.",
+      "role": "Ingeniero de Robótica",
+      "fullDesc": "Construí el robot, diseñé sus circuitos en Tinkercad y programé ambos modos en C++, con macros de ataque, sensores infrarrojos y de proximidad, y optimización de actuadores y consumo.",
+      "tech": [
+        "C++",
+        "Arduino IDE",
+        "Tinkercad"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "img/sumo.png",
+      "thumb": "img/sumo.png",
+      "startDate": "Jul 2025",
+      "endDate": "Dic 2025"
+    },
+    {
+      "id": "proj-17",
+      "category": [
+        "Robotics",
+        "Computer Vision"
+      ],
+      "title": "Dron Autónomo Seguidor de Línea (Competencia Regional)",
+      "shortDesc": "4.º lugar en una competencia regional con un dron autónomo seguidor de línea.",
+      "role": "Ingeniero de Visión Artificial",
+      "fullDesc": "Con el equipo Mixtli, desarrollé el procesamiento de imágenes y la detección de bordes con Python y OpenCV y control de trayectoria, y propuse usar el algoritmo de adelgazamiento de Zhang-Suen para mantener el dron centrado en la línea.",
+      "tech": [
+        "Python",
+        "OpenCV"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "img/dron.png",
+      "thumb": "img/dron.png",
+      "startDate": "Ene 2024",
+      "endDate": "Nov 2024"
+    },
+    {
+      "id": "proj-18",
+      "category": [
+        "WEB",
+        "MOBILE",
+        "Fullstack"
+      ],
+      "title": "TicketGo – MAC Computadoras",
+      "shortDesc": "Sistema de tickets para web y móvil con backend en AWS.",
+      "role": "Ingeniero de Software Backend",
+      "fullDesc": "Diseñé la arquitectura, desarrollé y desplegué en AWS la API REST (Node.js, Express.js) y diseñé la base de datos que soporta la plataforma web en React.js y la app móvil en Kotlin, con metodologías ágiles en Jira.",
+      "tech": [
+        "Node.js",
+        "Express.js",
+        "JavaScript",
+        "REST API",
+        "AWS",
+        "Jira"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "img/ticketgo.png",
+      "thumb": "img/ticketgo.png",
+      "startDate": "Ago 2025",
+      "endDate": "Oct 2025"
+    },
+    {
+      "id": "proj-19",
+      "category": [
+        "AI",
+        "Game Dev"
+      ],
+      "title": "Agente Tanuki Sunset – Rewind Games",
+      "shortDesc": "Agente con aprendizaje por refuerzo y sistema de telemetría \"Ghost System\" para un juego de carreras.",
+      "role": "Ingeniero de Machine Learning",
+      "fullDesc": "Configuré observaciones y recompensas con Unity ML-Agents, creé un módulo para grabar y serializar en JSON las rutas óptimas y un visualizador en tiempo real con Physics.Raycast, optimizando el rendimiento en C#.",
+      "tech": [
+        "C#",
+        "Unity 3D",
+        "Unity ML-Agents"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "img/tanukighost.png",
+      "thumb": "img/tanukighost.png",
+      "startDate": "Oct 2025",
+      "endDate": "Dic 2025"
+    },
+    {
+      "id": "proj-20",
+      "category": [
+        "WEB",
+        "Fullstack",
+        "Management"
+      ],
+      "title": "CICATA DOCSITE – Centro de Investigación en Ciencia Aplicada y Tecnología Avanzada",
+      "shortDesc": "Plataforma web que centraliza la emisión de certificados académicos.",
+      "role": "Scrum Master y Desarrollador Full Stack",
+      "fullDesc": "Lideré el proyecto con Scrum en Jira. Diseñé la base de datos MySQL (migrada a Prisma ORM), construí APIs REST documentadas con Swagger y control de acceso por roles, desarrollé el frontend en React.js, desplegué en red local y redacté manuales de usuario.",
+      "tech": [
+        "React.js",
+        "TypeScript",
+        "Node.js",
+        "Express.js",
+        "REST API",
+        "MySQL",
+        "Prisma",
+        "Swagger",
+        "Jira"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "img/micicata.png",
+      "thumb": "img/micicata.png",
+      "startDate": "Ene 2026",
+      "endDate": "Jun 2026"
+    },
+    {
+      "id": "proj-21",
+      "category": [
+        "WEB",
+        "Fullstack"
+      ],
+      "title": "Tecnológico de Monterrey – Modernización de Sistema Institucional",
+      "shortDesc": "Modernización de un sistema institucional legacy hacia un stack escalable.",
+      "role": "Practicante de Ingeniería de Software",
+      "fullDesc": "Desarrollo principal del backend con TypeScript, Prisma ORM y Swagger, vistas en Angular, pruebas de endpoints, script automatizado de migración de datos, capacitación de nuevos integrantes y levantamiento de requisitos de un nuevo sistema, con Docker, Git y Jira.",
+      "tech": [
+        "TypeScript",
+        "Angular",
+        "PHP",
+        "REST API",
+        "Prisma",
+        "MySQL",
+        "Docker",
+        "Swagger",
+        "Jira"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "img/misaet.png",
+      "thumb": "img/misaet.png",
+      "startDate": "Ago 2025",
+      "endDate": "Actualidad"
+    },
+    {
+      "id": "proj-22",
+      "category": [
+        "WEB",
+        "UI/UX",
+        "Consulting"
+      ],
+      "title": "Little Avocados Montessori UK - Sitio Web Oficial",
+      "shortDesc": "Consultoría y diseño UI/UX del sitio oficial de una escuela en el Reino Unido.",
+      "role": "Diseñador UI/UX y Consultor Técnico",
+      "fullDesc": "Asesoré a la dirección y gestioné el diseño UI/UX, los contenidos y la estructura en Squarespace. Primer encargo freelance con un cliente internacional, con crédito oficial en el pie de página.",
+      "tech": [
+        "Squarespace",
+        "UI/UX Design",
+        "IT Consulting"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "img/littleavocados.png",
+      "thumb": "img/littleavocados.png",
+      "startDate": "Ago 2024",
+      "endDate": "Feb 2025"
+    },
+    {
+      "id": "proj-23",
+      "category": [
+        "Consulting",
+        "Management"
+      ],
+      "title": "Practicante de Consultoría SAP – IBM México",
+      "shortDesc": "Prácticas de consultoría enfocadas en transformación digital en el sector industrial.",
+      "role": "Practicante de Consultoría SAP",
+      "fullDesc": "Colaboré con consultores sénior en el análisis de escenarios funcionales y la aplicación de marcos ágiles, administré herramientas como SuccessFactors con permisos de nivel directivo y obtuve la certificación SAP HANA FIN FI.",
+      "tech": [
+        "SAP HANA",
+        "Agile",
+        "Business Analysis",
+        "SuccessFactors",
+        "IT Consulting"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "img/ibm.png",
+      "thumb": "img/ibm.png",
+      "startDate": "Jun 2026",
+      "endDate": "Dic 2026"
+    },
+    {
+      "id": "proj-24",
+      "category": [
+        "WEB",
+        "Fullstack",
+        "Management"
+      ],
+      "title": "Hubby – Startup Web3",
+      "shortDesc": "Lideré los equipos técnicos de una startup Web3 para crear DApps y un sistema de reconocimiento con NFTs.",
+      "role": "Líder Técnico",
+      "fullDesc": "Conformé y coordiné los equipos de frontend, backend, bases de datos y UI/UX con funciones equivalentes a CTO. Diseñé y desplegué contratos inteligentes y servicios con Solidity, Rust, Go, Python y JavaScript bajo Scrum.",
+      "tech": [
+        "Solidity",
+        "Rust",
+        "Go",
+        "Python",
+        "JavaScript",
+        "Scrum",
+        "Web3"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "img/hubby.png",
+      "thumb": "img/hubby.png",
+      "startDate": "Ene 2024",
+      "endDate": "Ago 2024"
+    },
+    {
+      "id": "proj-25",
+      "category": [
+        "WEB",
+        "Backend Architecture",
+        "Management"
+      ],
+      "title": "Search Finder Startup",
+      "shortDesc": "Arquitectura de datos de una biblioteca digital de publicaciones científicas con bitácora de becas.",
+      "role": "Líder de Base de Datos y Consultor Backend",
+      "fullDesc": "Diseñé y construí el esquema relacional en MySQL, dirigí al equipo de base de datos con Scrum durante el hackathon y asesoré al equipo de backend en la integración con la API.",
+      "tech": [
+        "MySQL",
+        "Scrum",
+        "Database Design"
+      ],
+      "mediaType": "image",
+      "mediaSrc": "img/searchfinder.png",
+      "thumb": "img/searchfinder.png",
+      "startDate": "Ago 2024",
+      "endDate": "Ago 2025"
+    }
+  ]
+}
